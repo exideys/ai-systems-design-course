@@ -1,0 +1,37 @@
+{
+  "domain": "calculus",
+  "source_id": "S-CALCULUS-SYNTH",
+  "version": "v1",
+  "location": "sentence 1",
+  "fragment_id": "F-CALC-1",
+  "text": "In this calculus teaching route, understanding the chain rule requires understanding function composition.",
+  "concepts": [
+    {
+      "id": "C-CHAIN",
+      "primary_label": "chain rule",
+      "type": "Concept",
+      "start": 51,
+      "end": 61
+    },
+    {
+      "id": "C-COMPOSE",
+      "primary_label": "function composition",
+      "type": "Concept",
+      "start": 85,
+      "end": 105
+    }
+  ],
+  "proposal": {
+    "from": "C-CHAIN",
+    "to": "C-COMPOSE",
+    "type": "requires",
+    "qualification": "In this calculus teaching route",
+    "support_fragment_ids": [
+      "F-CALC-1"
+    ]
+  },
+  "structural_check": "Two distinct Concept endpoints, exact half-open mention ranges, a requires edge and complete local provenance conform.",
+  "semantic_review": "AI-assisted draft: the synthetic teaching note explicitly states chain rule requires function composition, qualified to this teaching route.",
+  "decision": "accept",
+  "collection_write": false
+}

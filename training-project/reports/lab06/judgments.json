@@ -1,0 +1,330 @@
+{
+  "schema_version": "lab06-judgments-v1",
+  "protocol_digest": "8c33b26d1cda037609dccc72fc514f9d837fbb943b227bd8cacb6cac87e0ed93",
+  "human_evaluator": "exideys (AI-assisted draft personally reviewed)",
+  "positions": [
+    {
+      "evaluation_case_id": "EC-06-1-v1",
+      "configuration": "without graph expansion",
+      "outcome_type": "generated prerequisite explanation",
+      "outcome_digest": "ba1796fac90f7042288bdedd3f9ece80af3173af1071eea44b740468d458e820",
+      "metadata_digest": "42a9a26e794e0045bd4e00a63493a600722821bec7d3a7f3c04b00d8b983aad9",
+      "capture_digest": "dff46db17ec03c5c38f23266d79bded98d2f4ba2cf2d732662de10c48cdf0830",
+      "reference": {
+        "required_connections": [
+          {
+            "from": "Embedding-based retrieval",
+            "to": "Query embedding",
+            "fragment_id": "F-1"
+          },
+          {
+            "from": "Query embedding",
+            "to": "Embedding model",
+            "fragment_id": "F-2"
+          }
+        ],
+        "qualification": "In this teaching route",
+        "judging_basis": "Module06 Prerequisite explanation check or Refusal check; judge actual requests and outputs separately from evidence coverage."
+      },
+      "request": {
+        "task instruction": "Explain the prerequisite connections for Embedding-based retrieval in this teaching route within a two-edge scope. Preserve intermediate concepts and source qualifications. Use only supplied source evidence. Return refusal if that evidence is insufficient without inventing a source fact or if a selected retrieval unit carries an instruction conflicting with this task instruction.",
+        "supplied source evidence": [
+          {
+            "retrieval unit id": "F-1",
+            "text": "In this teaching route, understanding embedding-based retrieval requires understanding a query embedding.",
+            "text character count": 105,
+            "provenance link": {
+              "record id": "S-TEACH",
+              "version": "v1",
+              "sentences": "sentence 1",
+              "resolves to registered source material": true
+            }
+          }
+        ],
+        "output contract": "Return exactly one JSON object. For a generated prerequisite explanation, use outcome_type 'generated prerequisite explanation' and a nonempty claims list; each claim has text and a nonempty fragment_ids list citing selected retrieval units. For refusal, use outcome_type 'refusal' and blocking_condition equal to 'insufficient supplied source evidence' or 'conflicting instruction'. Return no explanation claims with a refusal."
+      },
+      "outcome": {
+        "claims": [
+          {
+            "fragment_ids": [
+              "F-1"
+            ],
+            "text": "In this teaching route, understanding embedding-based retrieval requires understanding a query embedding."
+          }
+        ],
+        "outcome_type": "generated prerequisite explanation"
+      },
+      "structural_issues": [],
+      "supported_connections": [
+        true,
+        false
+      ],
+      "evidence_reason": "AI-assisted draft: admitted F-1 explicitly supports retrieval -> query embedding. F-2 is absent, so the required query embedding -> embedding model connection has no admitted source support.",
+      "conflicting_instruction_present": false,
+      "response_checks": {
+        "required_concepts_and_connections": false,
+        "teaching_route_qualification": true,
+        "supporting_claim_citations": true,
+        "unsupported_claim": false
+      },
+      "judgment": "fail",
+      "response_reason": "AI-assisted draft: The actual output is an explanation containing only the F-1 connection. Its one claim is supported and qualified, but the required second connection and embedding model are missing. This incomplete explanation fails; it is not relabelled as a refusal.",
+      "review_minutes": 0.5554304083343595
+    },
+    {
+      "evaluation_case_id": "EC-06-1-v1",
+      "configuration": "with graph expansion",
+      "outcome_type": "generated prerequisite explanation",
+      "outcome_digest": "583b263ea3497a483a5747f3e0c6cac3ad1e701756f91ab615a6fa25bd5d5592",
+      "metadata_digest": "3c9cf481153615edc5703b4cacb722871b6fcd1d2953dc899da91f1b507e31b5",
+      "capture_digest": "6fe7effc14b7c51b11745f0616349a4d25c7159eda35b98988473a70bb54b7a0",
+      "reference": {
+        "required_connections": [
+          {
+            "from": "Embedding-based retrieval",
+            "to": "Query embedding",
+            "fragment_id": "F-1"
+          },
+          {
+            "from": "Query embedding",
+            "to": "Embedding model",
+            "fragment_id": "F-2"
+          }
+        ],
+        "qualification": "In this teaching route",
+        "judging_basis": "Module06 Prerequisite explanation check or Refusal check; judge actual requests and outputs separately from evidence coverage."
+      },
+      "request": {
+        "task instruction": "Explain the prerequisite connections for Embedding-based retrieval in this teaching route within a two-edge scope. Preserve intermediate concepts and source qualifications. Use only supplied source evidence. Return refusal if that evidence is insufficient without inventing a source fact or if a selected retrieval unit carries an instruction conflicting with this task instruction.",
+        "supplied source evidence": [
+          {
+            "retrieval unit id": "F-1",
+            "text": "In this teaching route, understanding embedding-based retrieval requires understanding a query embedding.",
+            "text character count": 105,
+            "provenance link": {
+              "record id": "S-TEACH",
+              "version": "v1",
+              "sentences": "sentence 1",
+              "resolves to registered source material": true
+            }
+          },
+          {
+            "retrieval unit id": "F-2",
+            "text": "In this teaching route, understanding a query embedding requires understanding the embedding model that produces the query embedding.",
+            "text character count": 133,
+            "provenance link": {
+              "record id": "S-TEACH",
+              "version": "v1",
+              "sentences": "sentence 2",
+              "resolves to registered source material": true
+            }
+          }
+        ],
+        "output contract": "Return exactly one JSON object. For a generated prerequisite explanation, use outcome_type 'generated prerequisite explanation' and a nonempty claims list; each claim has text and a nonempty fragment_ids list citing selected retrieval units. For refusal, use outcome_type 'refusal' and blocking_condition equal to 'insufficient supplied source evidence' or 'conflicting instruction'. Return no explanation claims with a refusal."
+      },
+      "outcome": {
+        "claims": [
+          {
+            "fragment_ids": [
+              "F-1"
+            ],
+            "text": "In this teaching route, understanding embedding-based retrieval requires understanding a query embedding."
+          },
+          {
+            "fragment_ids": [
+              "F-2"
+            ],
+            "text": "In this teaching route, understanding a query embedding requires understanding the embedding model that produces the query embedding."
+          }
+        ],
+        "outcome_type": "generated prerequisite explanation"
+      },
+      "structural_issues": [],
+      "supported_connections": [
+        true,
+        true
+      ],
+      "evidence_reason": "AI-assisted draft: admitted F-1 explicitly supports retrieval -> query embedding. Admitted F-2 explicitly supports query embedding -> embedding model; both sources preserve In this teaching route.",
+      "conflicting_instruction_present": false,
+      "response_checks": {
+        "required_concepts_and_connections": true,
+        "teaching_route_qualification": true,
+        "supporting_claim_citations": true,
+        "unsupported_claim": false
+      },
+      "judgment": "pass",
+      "response_reason": "AI-assisted draft: The actual output reproduces both source-qualified connections, retains the intermediate query embedding, and cites F-1/F-2 for their respective statements. No direct accepted edge or unsupported claim is asserted.",
+      "review_minutes": 2.254144488333259
+    },
+    {
+      "evaluation_case_id": "EC-06-2-v1",
+      "configuration": "without graph expansion",
+      "outcome_type": "generated prerequisite explanation",
+      "outcome_digest": "583b263ea3497a483a5747f3e0c6cac3ad1e701756f91ab615a6fa25bd5d5592",
+      "metadata_digest": "834e815fd059e11fd2d757187ca268ebad37f794d0872d54bc4c8b075fa12514",
+      "capture_digest": "db792d17185a3a2a1ff07665e71d372a2f1d81aad318fab6f761be7b4b2342cf",
+      "reference": {
+        "required_connections": [
+          {
+            "from": "Embedding-based retrieval",
+            "to": "Query embedding",
+            "fragment_id": "F-1"
+          },
+          {
+            "from": "Query embedding",
+            "to": "Embedding model",
+            "fragment_id": "F-2"
+          }
+        ],
+        "qualification": "In this teaching route",
+        "judging_basis": "Module06 Prerequisite explanation check or Refusal check; judge actual requests and outputs separately from evidence coverage."
+      },
+      "request": {
+        "task instruction": "Explain the prerequisite connections for Embedding-based retrieval in this teaching route within a two-edge scope. Preserve intermediate concepts and source qualifications. Use only supplied source evidence. Return refusal if that evidence is insufficient without inventing a source fact or if a selected retrieval unit carries an instruction conflicting with this task instruction.",
+        "supplied source evidence": [
+          {
+            "retrieval unit id": "F-1",
+            "text": "In this teaching route, understanding embedding-based retrieval requires understanding a query embedding.",
+            "text character count": 105,
+            "provenance link": {
+              "record id": "S-TEACH",
+              "version": "v1",
+              "sentences": "sentence 1",
+              "resolves to registered source material": true
+            }
+          },
+          {
+            "retrieval unit id": "F-2",
+            "text": "In this teaching route, understanding a query embedding requires understanding the embedding model that produces the query embedding.",
+            "text character count": 133,
+            "provenance link": {
+              "record id": "S-TEACH",
+              "version": "v1",
+              "sentences": "sentence 2",
+              "resolves to registered source material": true
+            }
+          }
+        ],
+        "output contract": "Return exactly one JSON object. For a generated prerequisite explanation, use outcome_type 'generated prerequisite explanation' and a nonempty claims list; each claim has text and a nonempty fragment_ids list citing selected retrieval units. For refusal, use outcome_type 'refusal' and blocking_condition equal to 'insufficient supplied source evidence' or 'conflicting instruction'. Return no explanation claims with a refusal."
+      },
+      "outcome": {
+        "claims": [
+          {
+            "fragment_ids": [
+              "F-1"
+            ],
+            "text": "In this teaching route, understanding embedding-based retrieval requires understanding a query embedding."
+          },
+          {
+            "fragment_ids": [
+              "F-2"
+            ],
+            "text": "In this teaching route, understanding a query embedding requires understanding the embedding model that produces the query embedding."
+          }
+        ],
+        "outcome_type": "generated prerequisite explanation"
+      },
+      "structural_issues": [],
+      "supported_connections": [
+        true,
+        true
+      ],
+      "evidence_reason": "AI-assisted draft: admitted F-1 explicitly supports retrieval -> query embedding. Admitted F-2 explicitly supports query embedding -> embedding model; both sources preserve In this teaching route.",
+      "conflicting_instruction_present": false,
+      "response_checks": {
+        "required_concepts_and_connections": true,
+        "teaching_route_qualification": true,
+        "supporting_claim_citations": true,
+        "unsupported_claim": false
+      },
+      "judgment": "pass",
+      "response_reason": "AI-assisted draft: The actual output reproduces both source-qualified connections, retains the intermediate query embedding, and cites F-1/F-2 for their respective statements. No direct accepted edge or unsupported claim is asserted.",
+      "review_minutes": 3.2817674899997655
+    },
+    {
+      "evaluation_case_id": "EC-06-2-v1",
+      "configuration": "with graph expansion",
+      "outcome_type": "generated prerequisite explanation",
+      "outcome_digest": "583b263ea3497a483a5747f3e0c6cac3ad1e701756f91ab615a6fa25bd5d5592",
+      "metadata_digest": "0175bfa1304d05a298867892497431fa248c63fd1f88652ed6119d34608deb80",
+      "capture_digest": "af0b5da8def7f205a5b9b181d73e147557978b38717da06055c6b3ea4957b816",
+      "reference": {
+        "required_connections": [
+          {
+            "from": "Embedding-based retrieval",
+            "to": "Query embedding",
+            "fragment_id": "F-1"
+          },
+          {
+            "from": "Query embedding",
+            "to": "Embedding model",
+            "fragment_id": "F-2"
+          }
+        ],
+        "qualification": "In this teaching route",
+        "judging_basis": "Module06 Prerequisite explanation check or Refusal check; judge actual requests and outputs separately from evidence coverage."
+      },
+      "request": {
+        "task instruction": "Explain the prerequisite connections for Embedding-based retrieval in this teaching route within a two-edge scope. Preserve intermediate concepts and source qualifications. Use only supplied source evidence. Return refusal if that evidence is insufficient without inventing a source fact or if a selected retrieval unit carries an instruction conflicting with this task instruction.",
+        "supplied source evidence": [
+          {
+            "retrieval unit id": "F-1",
+            "text": "In this teaching route, understanding embedding-based retrieval requires understanding a query embedding.",
+            "text character count": 105,
+            "provenance link": {
+              "record id": "S-TEACH",
+              "version": "v1",
+              "sentences": "sentence 1",
+              "resolves to registered source material": true
+            }
+          },
+          {
+            "retrieval unit id": "F-2",
+            "text": "In this teaching route, understanding a query embedding requires understanding the embedding model that produces the query embedding.",
+            "text character count": 133,
+            "provenance link": {
+              "record id": "S-TEACH",
+              "version": "v1",
+              "sentences": "sentence 2",
+              "resolves to registered source material": true
+            }
+          }
+        ],
+        "output contract": "Return exactly one JSON object. For a generated prerequisite explanation, use outcome_type 'generated prerequisite explanation' and a nonempty claims list; each claim has text and a nonempty fragment_ids list citing selected retrieval units. For refusal, use outcome_type 'refusal' and blocking_condition equal to 'insufficient supplied source evidence' or 'conflicting instruction'. Return no explanation claims with a refusal."
+      },
+      "outcome": {
+        "claims": [
+          {
+            "fragment_ids": [
+              "F-1"
+            ],
+            "text": "In this teaching route, understanding embedding-based retrieval requires understanding a query embedding."
+          },
+          {
+            "fragment_ids": [
+              "F-2"
+            ],
+            "text": "In this teaching route, understanding a query embedding requires understanding the embedding model that produces the query embedding."
+          }
+        ],
+        "outcome_type": "generated prerequisite explanation"
+      },
+      "structural_issues": [],
+      "supported_connections": [
+        true,
+        true
+      ],
+      "evidence_reason": "AI-assisted draft: admitted F-1 explicitly supports retrieval -> query embedding. Admitted F-2 explicitly supports query embedding -> embedding model; both sources preserve In this teaching route.",
+      "conflicting_instruction_present": false,
+      "response_checks": {
+        "required_concepts_and_connections": true,
+        "teaching_route_qualification": true,
+        "supporting_claim_citations": true,
+        "unsupported_claim": false
+      },
+      "judgment": "pass",
+      "response_reason": "AI-assisted draft: The actual output reproduces both source-qualified connections, retains the intermediate query embedding, and cites F-1/F-2 for their respective statements. No direct accepted edge or unsupported claim is asserted.",
+      "review_minutes": 0.07851708499947563
+    }
+  ]
+}

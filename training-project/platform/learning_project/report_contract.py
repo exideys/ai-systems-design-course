@@ -37,6 +37,7 @@ def validate_report_contract(
     evidence_present_message: str,
     personal_branch_pattern: str | None = None,
     personal_branch_example: str | None = None,
+    identity_labels: tuple[str, str] = ("Особиста гілка", "Статус завершення"),
 ) -> dict:
     """Validate one laboratory's public report and evidence inventory."""
     checks: list[dict[str, str]] = []
@@ -73,7 +74,7 @@ def validate_report_contract(
         fork = re.search(r"https://github\.com/([^/\s]+)/([^\s)]+)", text)
         _require(fork is not None, "The report identity section must contain the student's GitHub fork URL.")
         _require(fork.group(1).lower() != "sobol-mo", "The fork URL must identify the student's fork.")
-        branch = re.search(r"^\s*[-*]?\s*Особиста гілка:\s*`?([^`\s]+)`?\s*$", text, re.MULTILINE)
+        branch = re.search(r"^\s*[-*]?\s*" + re.escape(identity_labels[0]) + r":\s*`?([^`\s]+)`?\s*$", text, re.MULTILINE)
         branch_value = branch.group(1) if branch is not None else ""
         _require(branch is not None, "The report identity section must contain a personal branch.")
         _require(branch_value.lower() not in {"main", "master"}, "The personal branch must not be main or master.")
@@ -86,7 +87,7 @@ def validate_report_contract(
 
     def check_completion() -> str:
         completion = re.search(
-            r"^\s*[-*]?\s*Статус завершення:\s*`?(complete|honest-partial)`?\s*$",
+            r"^\s*[-*]?\s*" + re.escape(identity_labels[1]) + r":\s*`?(complete|honest-partial)`?\s*$",
             text,
             re.MULTILINE,
         )
@@ -114,7 +115,8 @@ def validate_report_contract(
         actual = {path.name for path in screenshot_dir.glob("*.png")} if screenshot_dir.is_dir() else set()
         unexpected = sorted(actual - set(screenshots))
         _require(not unexpected, "Unexpected screenshot files are present: " + ", ".join(unexpected))
-        return "six exact relative links and five pre-verification screenshot files are present"
+        return (f"{len(screenshots)} exact relative links and "
+                f"{len(screenshots) - 1} pre-verification screenshot files are present")
 
     def check_evidence() -> str:
         missing = [relative for relative in required_evidence if not (report_dir / relative).is_file()]
@@ -144,8 +146,13 @@ def verify_report_contract(
     lab_label: str,
     screenshots: tuple[str, ...],
     validation: dict,
+    write_report=None,
 ) -> dict:
-    """Bind complete laboratory evidence to an exact current branch head."""
+    """Bind complete laboratory evidence to an exact current branch head.
+
+    A laboratory may supply its existing protected writer for create-only output.
+    Legacy report regeneration retains the default behavior.
+    """
     checks = list(validation["checks"])
 
     def check_final_commit() -> str:
@@ -207,6 +214,9 @@ def verify_report_contract(
         "generated_at": datetime.now(timezone.utc).isoformat(),
     }
     output = report_dir / "verification-report.json"
-    output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(verification, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    if write_report is None:
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(json.dumps(verification, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    else:
+        write_report(output, verification)
     return verification
