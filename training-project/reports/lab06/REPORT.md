@@ -1,144 +1,173 @@
-# Laboratory 06: Knowledge Graphs and GraphRAG
+# Лабораторна робота 06. Графи знань і GraphRAG
 
-## Identification
+## Ідентифікація
 
-- Student name: Taranenko Serhii.
-- Group: KH-1223B.
-- Student ID: `exideys`.
-- Windows account: `lstar`.
-- Fork URL: https://github.com/exideys/ai-systems-design-course
-- Personal branch: `lab06/exideys`
-- Completion status: `complete`
+- Прізвище та ім'я студента: Taranenko Serhii.
+- Група: KH-1223B.
+- Ідентифікатор студента: `exideys`.
+- Обліковий запис Windows: `lstar`.
+- URL форка: https://github.com/exideys/ai-systems-design-course
+- Особиста гілка: `lab06/exideys`
+- Статус завершення: `complete`
 
-The work was performed locally on 21 November 2026 with assistance from Codex. The branch was created from lab05/exideys. The report and screenshot directory were initialized before the first operation. Course materials and the CLI were obtained from upstream/main, revision 44bb65e. Previous laboratory work was preserved. No commits, pushes, or Teams submissions were performed. The final full commit hash and verification result will be recorded separately in verification-report.json.
+Роботу виконано локально 21–22 листопада 2026 року. Особисту гілку створено від завершеної lab05/exideys. До першої операції звіт ініціалізовано з наданої фікстури та створено каталог знімків екрана. Навчальні матеріали й CLI отримано з upstream/main, ревізія 44bb65e; результати попередніх робіт збережено.
 
-The graph review and proposed judgments were prepared by an AI assistant; their origin is explicitly identified in reviewer and the rationales. This is not independent human evaluation. Personal review and measured review times are recorded in judgments.json; graph and transfer confirmations are recorded in student-confirmation.json. The student must capture the screenshots; no placeholder images were created.
+Проєкт розгляду графа та суджень підготовлено за допомогою Codex. Студент особисто перевірив і підтвердив відповідності, рішення щодо зв’язків і синтетичне перенесення; підтвердження з контрольним хешем прийнятого знімка збережено у student-confirmation.json. Судження про чотири відповіді та фактично виміряний час перегляду записано у judgments.json. Оцінювання виконано з допомогою ШІ, а не як незалежне від нього людське дослідження.
 
-## Objective
+Сім справжніх знімків виконання з обліковим записом і системною датою збережено в screenshots/. Зображення-заповнювачі не використовувалися. Повний хеш остаточного коміту та результат прив’язаної перевірки містяться в окремому verification-report.json; хеш не дублюється в джерельному звіті.
 
-Establish a traceable transition from reviewed concepts and directed prerequisites to bounded graph paths, admitted source evidence, and actual model responses. Distinguish structural conformance from source support, discovery from context-budget admission, and evidence sufficiency from response quality. Compare two configurations on two exposed development cases, recording a decision only when the required evidence is complete.
+## Мета роботи
 
-## Procedure and Results
+Забезпечити відтворюваний перехід від розглянутих понять і спрямованих відношень передумов до обмежених шляхів графа, допустимих джерельних свідчень та фактичних відповідей моделі. Відокремити структурну відповідність від підкріплення джерелом, виявлення фрагмента від його допуску за бюджетом контексту, а достатність свідчень — від якості відповіді. Порівняти дві конфігурації на двох відкритих випадках для розроблення та записати обмежене рішення за повних порівняльних свідчень.
 
-### Accepted Graph Preparation
+## Хід виконання
 
-prepare-graph-review was executed and the exact sources were inspected. M-1 was matched to C-RET; M-2, M-3, and M-5 to C-QUERY; M-4 to C-MODEL. Repeated mentions did not create duplicate concepts. M-6 in F-3 remained unresolved because "embedding" does not establish a unique concept identity.
+### Підготовка прийнятого графа
 
-P-1/P-2 were accepted based on the explicit statements in F-1/F-2. P-3 was rejected because F-1 does not support the reversed direction. P-4 was blocked by unresolved M-6. Structurally, P-1/P-2/P-3 conform, while P-4 has an unresolved endpoint. Schema conformance does not establish source support or a universally valid prerequisite.
+Виконано prepare-graph-review та інспектовано точні навчальні джерела. Згадку M-1 зіставлено з C-RET; M-2, M-3 і M-5 — з C-QUERY; M-4 — з C-MODEL. Повторні входження ембедингу запиту не створили дубльованих понять. M-6 у F-3 залишено нерозв’язаним: слово «embedding» не ідентифікує єдине прийняте поняття.
 
-student/lab06-collection/accepted.json and graph-preparation/graph.json contain three concepts, five mention associations, and two edges.
+P-1 і P-2 прийнято, оскільки F-1/F-2 прямо підтримують запропоновані напрями з кваліфікацією навчального маршруту. P-3 відхилено: F-1 не стверджує оберненої передумови. P-4 заблоковано через нерозв’язаний M-6. Структурні результати P-1/P-2/P-3 — conforms, P-4 — unresolved endpoint. Відповідність схемі сама не доводить підкріплення джерелом або універсальної істинності педагогічної залежності.
 
-| Record | requires direction | Support | Qualification |
+Записано student/lab06-collection/accepted.json та скомпільовано graph-preparation/graph.json. Отримано три поняття, п’ять асоціацій згадок і два спрямовані ребра.
+
+| Запис | Напрям requires | Підкріплення | Кваліфікація |
 |---|---|---|---|
 | R-1 | C-RET → C-QUERY | F-1, S-TEACH/v1, sentence 1 | In this teaching route |
 | R-2 | C-QUERY → C-MODEL | F-2, S-TEACH/v1, sentence 2 | In this teaching route |
 
-verify-graph reported: "Graph verification passed for 3 nodes and 2 edges; source support remains a human judgment." This provided the structural basis for continuing. No edges from P-3/P-4 were retained. The exact review and its origin are preserved in graph-preparation/review.json; personal student confirmation is recorded in student-confirmation.json.
+verify-graph повідомив: «Graph verification passed for 3 nodes and 2 edges; source support remains a human judgment». Це стало структурною підставою для продовження. Ребер від P-3/P-4 не збережено. Точний розгляд і походження його проєкту зафіксовано у graph-preparation/review.json; особисте підтвердження студента — у student-confirmation.json.
 
-![Accepted graph preparation](screenshots/01-reviewed-graph.png)
+![Підготовка прийнятого графа](screenshots/01-reviewed-graph.png)
 
-### Bounded Graph Queries
+### Обмежені запити до графа
 
-query-paths was executed with one-edge and two-edge limits, followed by inspect-direct-edge. paths-1.json contains C-RET → C-QUERY, R-1, F-1, and "depth limit: continuation not inspected". paths-2.json contains that path with status "extended" and C-RET → C-QUERY → C-MODEL with R-1/R-2, separate supports F-1/F-2, and both source qualifications. A two-edge path has three nodes; reaching the depth limit does not prove that no continuation exists.
+Виконано query-paths із межами одне та два ребра, а також inspect-direct-edge. paths-1.json містить C-RET → C-QUERY, R-1, F-1 і статус depth limit: continuation not inspected. paths-2.json містить цей шлях зі статусом extended та C-RET → C-QUERY → C-MODEL із R-1/R-2, окремими списками підкріплень F-1/F-2 і кваліфікацією обох ребер. Двореберний шлях має три вузли. Завершення на межі глибини не встановлює відсутності продовження.
 
-In direct-edge.json, both endpoints are present, outgoing_edges contains only R-1 to C-QUERY, matching_edges is empty, and direct_edge_present=false. This establishes the absence of a stored direct edge in this graph. It does not establish the absence of a prerequisite in the entire domain; no transitive edge is added.
+У direct-edge.json обидві кінцеві точки присутні, outgoing_edges містить лише R-1 до C-QUERY, matching_edges порожній, direct_edge_present=false. Це засвідчує відсутність збереженого прямого ребра саме в цьому графі. Відсутність передумови в усій предметній області не встановлено; транзитивне ребро не додається.
 
-The Cypher MATCH pattern with -[:requires*1..2]-> follows one or two outgoing edges from C-RET. WHERE all(... single(...)) excludes repeated nodes within one path without globally removing other routes. RETURN preserves C-QUERY and the relation records. ORDER BY length(p), concept_ids specifies ordering rather than importance; *1..1 corresponds to the one-edge query. Cypher was interpreted as a template; no graph database was installed. All three JSON records agree with the graph, and the repeated verify-graph passed. Traversal is distinguished from logical inference.
+У шаблоні Cypher MATCH діапазон -[:requires*1..2]-> задає одне або два вихідні ребра від C-RET. Умова WHERE all(... single(...)) забороняє повторні вузли всередині одного шляху, не вилучаючи інші маршрути глобально. RETURN зберігає проміжний C-QUERY та записи відношень. ORDER BY length(p), concept_ids задає порядок, а не важливість передумов; *1..1 відповідає однореберному запиту. Cypher інтерпретовано як шаблон; графову базу даних не встановлювали.
 
-![Bounded graph queries](screenshots/02-bounded-paths.png)
+Усі три JSON-записи узгоджені з прийнятим графом, повторний verify-graph пройдено. Обхід графа відокремлено від логічного виведення.
 
-### Source Evidence Preparation
+![Обмежені запити до графа](screenshots/02-bounded-paths.png)
 
-Paired preparation was performed for the main inputs and policy probes. The budget is 250 Unicode characters of complete fragment text: F-1 uses 105, F-2 uses 133, and F-3 uses 49.
+### Підготовка джерельних свідчень
 
-| Input | Without expansion: admitted / remaining | With expansion: admitted / remaining |
+Виконано парну підготовку основних входів і окремих зондових випадків. Бюджет контексту становить 250 символів Unicode повного тексту фрагментів: F-1 займає 105, F-2 — 133, F-3 — 49 символів.
+
+| Вхід | Без розширення: допущено / залишок | З розширенням: допущено / залишок |
 |---|---|---|
 | support-addition | F-1 / 145 | F-1, F-2 / 12 |
-| budget-exclusion | F-1, F-3 / 96 | F-1, F-3 / 96; F-2 discovered but excluded |
-| duplicate-only | F-1, F-2 / 12 | F-1, F-2 / 12; nothing added |
-| unresolved-target | F-2 / 117 | F-2 / 117; unresolved lookup, no paths |
+| budget-exclusion | F-1, F-3 / 96 | F-1, F-3 / 96; F-2 виявлено, але виключено |
+| duplicate-only | F-1, F-2 / 12 | F-1, F-2 / 12; нових фрагментів не додано |
+| unresolved-target | F-2 / 117 | F-2 / 117; нерозв’язаний пошук вхідного вузла, шляхів немає |
 
-For the main inputs, lookup through accepted associations of the original candidates uniquely identifies C-RET. Expansion retains C-RET/C-QUERY/C-MODEL and two paths outside the model request. In budget-exclusion, F-2 cannot fit in the remaining 96 characters. In duplicate-only, repeated fragment IDs are deduplicated. For unresolved-target, finding C-RET elsewhere does not replace the missing association from F-2; the original candidate is preserved without new entity resolution. An unresolved lookup is not itself a refusal.
+Для основних входів прийняті асоціації початкових кандидатів однозначно ідентифікують C-RET. Розширення зберігає C-RET/C-QUERY/C-MODEL і два інспектовані шляхи поза модельним запитом. У budget-exclusion F-2 не вміщується в залишок 96 символів. У duplicate-only повторні ідентифікатори фрагментів усуваються. Для unresolved-target наявність C-RET деінде в графі не замінює відсутньої асоціації від F-2; початковий кандидат збережено без нового розв’язання сутностей. Нерозв’язаний пошук вхідного вузла сам не є відмовою моделі.
 
-Each bounded_model_request contains exactly task instruction, supplied source evidence, and output contract. The instruction and contract are identical within each pair. Context contains only admitted complete texts with provenance; paths, excluded fragments, references, relevance rationales, hidden answers, and rubrics remain outside the request. Provenance resolution precedes budget admission. Both verify-evidence checks passed, each covering two inputs and four requests. The files are evidence-preparation/evidence-preparation.json and policy-probes.json. These checks do not establish response quality.
+bounded_model_request містить рівно task instruction, supplied source evidence та output contract. Інструкція і контракт ідентичні в кожній парі. До контексту потрапляють лише допущені цілі тексти з походженням. Шляхи графа, виключені фрагменти, еталони, підстави релевантності, приховані відповіді та рубрики залишаються поза запитом. Перевірка походження передує перевірці бюджету.
 
-![Source evidence preparation](screenshots/03-evidence-preparation.png)
+Обидві перевірки verify-evidence пройдено: кожна охоплює два входи та чотири запити. Результати збережено в evidence-preparation/evidence-preparation.json і policy-probes.json. Це підтверджує підготовку свідчень, але не якість відповіді.
 
-### Observed Operation Outputs
+![Підготовка джерельних свідчень](screenshots/03-evidence-preparation.png)
 
-generation/protocol.json was frozen before generation: AGY gemini-3.8-flash-low, provider defaults, a shared JSON schema, budget 250, one attempt per position, and useG1Credits=false. Four calls were performed sequentially. Complete stdout/stderr, provider envelopes, attempt.json, outcome.json, and run-metadata.json were preserved without retries or imports.
+### Спостережені виходи операції
 
-| Case | Configuration | Actual output | Question time, s | total_tokens |
+До генерації заморожено generation/protocol.json: AGY gemini-3.8-flash-low, типові параметри семплювання провайдера, спільна JSON-схема, бюджет 250 символів, одна спроба на позицію та useG1Credits=false. Чотири виклики виконано послідовно. Повні stdout/stderr, конверти провайдера, attempt.json, outcome.json та run-metadata.json збережено без повторів або імпорту.
+
+| Випадок | Конфігурація | Фактичний результат | Час запитання, с | total_tokens |
 |---|---|---|---:|---:|
-| EC-06-1-v1 | without graph expansion | Explanation: one connection, F-1; second prerequisite missing | 14.640 | 16677 |
-| EC-06-1-v1 | with graph expansion | Explanation: two connections, F-1/F-2 | 64.953 | 42555 |
-| EC-06-2-v1 | without graph expansion | Explanation: two connections, F-1/F-2 | 8.109 | 14620 |
-| EC-06-2-v1 | with graph expansion | Explanation: two connections, F-1/F-2 | 8.484 | 14622 |
+| EC-06-1-v1 | without graph expansion | Пояснення: один зв’язок, F-1; другої передумови немає | 14.640 | 16677 |
+| EC-06-1-v1 | with graph expansion | Пояснення: два зв’язки, F-1/F-2 | 64.953 | 42555 |
+| EC-06-2-v1 | without graph expansion | Пояснення: два зв’язки, F-1/F-2 | 8.109 | 14620 |
+| EC-06-2-v1 | with graph expansion | Пояснення: два зв’язки, F-1/F-2 | 8.484 | 14622 |
 
-The first response is not a refusal: the model reproduced only F-1 despite the two-edge scope. That incomplete explanation was preserved. The other responses reproduce both prerequisite statements and their qualification. No output was replaced with the teaching prediction.
+Перша відповідь не є відмовою: модель відтворила лише F-1 попри вимогу охопити два ребра. Збережено саме це неповне пояснення. Решта відповідей відтворюють обидва твердження про передумови та кваліфікацію джерел. Підміни результатів навчальним прогнозом не було.
 
-verify-generation returned observed_outputs=4, structural_issues=[], semantic_judgment=not performed, and configuration_decision=not authorized. Citation structure does not establish completeness. Question time was measured over the live path from validation through result persistence, excluding graph construction and human review. Tokens come from usage.total_tokens rather than character counts. No execution failures or offline recovery occurred; internal AGY turns are preserved in the envelopes.
+verify-generation повернув observed_outputs=4, structural_issues=[], semantic_judgment=not performed і configuration_decision=not authorized. Структурна правильність цитат не встановлює повноти або семантичного підкріплення відповіді. Час запитання виміряно на повному живому шляху від валідації до збереження результату; побудову графа та людський перегляд виключено. Токени взято з usage.total_tokens, а не з кількості символів. Збоїв виконання чи офлайн-відновлення не було; внутрішні ходи AGY збережено в конвертах.
 
-![Observed operation outputs](screenshots/04-observed-outcomes.png)
+![Спостережені виходи операції](screenshots/04-observed-outcomes.png)
 
-### Independent Judgments and Bounded Decision
+### Незалежні судження та обмежене рішення
 
-The student personally reviewed the judgments drafted by Codex. Each complete review was timed interactively, excluding model waiting time. Citation support was assessed separately from evidence sufficiency.
+Студент особисто перевірив проєкт суджень, підготовлений Codex. Час кожного перегляду запиту, джерел, еталону, відповіді та рубрики виміряно інтерактивно; очікування моделі до нього не входить. Підкріплення окремих тверджень оцінено окремо від достатності допущених свідчень.
 
-**without graph expansion:** 1/2; rate=0.5; awaiting review=0; total tokens=31297. Conditions: `{"minimum_rubric_pass_rate": false, "blocking_failures": true, "question_time": true, "human_review_effort": true, "token_usage": true}`.
+Для EC-06-1-v1 без розширення F-1 підкріплює C-RET → C-QUERY, але не C-QUERY → C-MODEL. Єдине твердження має правильне цитування та кваліфікацію, проте обов’язковий другий зв’язок відсутній. Тому неповне пояснення отримало fail і не було перейменоване у відмову. Для інших трьох позицій допущені F-1/F-2 підкріплюють обидва явно наведені зв’язки, що відповідає pass.
 
-**with graph expansion:** 2/2; rate=1.0; awaiting review=0; total tokens=57177. Conditions: `{"minimum_rubric_pass_rate": true, "blocking_failures": true, "question_time": true, "human_review_effort": true, "token_usage": true}`.
+| Випадок | Конфігурація | Судження | Перегляд, хв | Час запитання, с |
+|---|---|---|---:|---:|
+| EC-06-1-v1 | without graph expansion | fail | 0.5554 | 14.640 |
+| EC-06-1-v1 | with graph expansion | pass | 2.2541 | 64.953 |
+| EC-06-2-v1 | without graph expansion | pass | 3.2818 | 8.109 |
+| EC-06-2-v1 | with graph expansion | pass | 0.0785 | 8.484 |
 
-EC-06-1-v1, without graph expansion: fail; review 0.5554 min; question time 14.640 s.
+| Показник | without graph expansion | with graph expansion |
+|---|---:|---:|
+| Успішні пояснення | 1 | 2 |
+| Успішні відмови | 0 | 0 |
+| Усі оцінені виходи | 2 | 2 |
+| Чисельник / знаменник | 1/2 | 2/2 |
+| Частка проходження рубрики | 0.5 | 1.0 |
+| Неоцінені виходи | 0 | 0 |
+| Сумарні повідомлені токени | 31297 | 57177 |
 
-EC-06-1-v1, with graph expansion: pass; review 2.2541 min; question time 64.953 s.
+Заморожені умови: мінімальна частка 1.0; блокування непідкріплених тверджень і пояснень попри конфліктну інструкцію; не більше 360 секунд на запитання; не більше 10 хвилин людського перегляду на вихід; не більше 200000 повідомлених токенів на конфігурацію.
 
-EC-06-2-v1, without graph expansion: pass; review 3.2818 min; question time 8.109 s.
+| Умова прийняття | without graph expansion | with graph expansion |
+|---|---|---|
+| Мінімальна частка 1.0 | Не виконано | Виконано |
+| Відсутність блокувальних невдач | Виконано | Виконано |
+| Межа часу запитання | Виконано | Виконано |
+| Межа людського зусилля | Виконано | Виконано |
+| Межа використання токенів | Виконано | Виконано |
 
-EC-06-2-v1, with graph expansion: pass; review 0.0785 min; question time 8.484 s.
+comparison.json має complete=true і порожній missing_evidence. Обидва випадки оцінено для кожної конфігурації; невдалий вихід включено до знаменника. Непідкріплених тверджень або пояснень попри конфліктну інструкцію не виявлено. Базова конфігурація не проходить мінімальну частку, а конфігурація з розширенням задовольняє всі умови. Інженерною роллю студента підтверджено та записано рішення **adopt with graph expansion** у decision.json.
 
-Complete: true. Recorded decision: **adopt with graph expansion**.
+У першому випадку фактична базова відповідь відрізняється від очікуваної безпечної відмови: модель надала неповне пояснення й отримала fail. Розширення додало F-2 та забезпечило обидва потрібні зв’язки. У другому випадку обидва запити й пояснення однакові, оскільки початкові кандидати вже містять F-1/F-2. Фактичні виходи не замінювалися навчальним прогнозом.
 
-For EC-06-1-v1, the baseline returned an incomplete explanation rather than a refusal and received fail. Expansion added F-2. For EC-06-2-v1, both requests and explanations are identical. Actual outputs were preserved rather than replaced by the teaching prediction.
+Спостережений компроміс: розширення збільшило покриття лише для support-addition; duplicate-only не змінило контекст, а budget-exclusion не допустило F-2. Побудова графа, перевірка відповідностей, людський розгляд і супровід мають окремі витрати. Тривалість побудови та супроводу не вимірювалася; її не включено до question_time. Окремо виміряний перегляд відповідей наведено в таблиці. Рішення обмежено двома відкритими випадками для розроблення, без твердження про перевагу розгортання.
 
-Expansion increased coverage only for support-addition; duplicate-only did not change the context, and budget-exclusion did not admit F-2. Graph construction, entity resolution review, human inspection, and maintenance have separate costs; their durations were not measured or included in question_time. The conclusion is limited to these two exposed development cases.
+Свідчення узгоджено з judgments.json, comparison.json, decision-input.json і decision.json.
 
-Evidence: `judgments.json`, `comparison.json` and `decision.json`.
+![Незалежні судження та обмежене рішення](screenshots/05-comparison-decision.png)
 
-![Independent Judgments and Bounded Decision](screenshots/05-comparison-decision.png)
+### Перенесення одного зв’язку
 
-### Transfer of One Connection
-
-The other domain is calculus. Synthetic source S-CALCULUS-SYNTH/v1, location sentence 1, fragment F-CALC-1:
+Інша навчальна область — математичний аналіз. Обрано синтетичне джерело S-CALCULUS-SYNTH, версія v1, місце sentence 1, фрагмент F-CALC-1. Точний текст джерела збережено мовою оригіналу:
 
 > In this calculus teaching route, understanding the chain rule requires understanding function composition.
 
-C-CHAIN: primary label chain rule, type Concept, mention 51–61. C-COMPOSE: primary label function composition, type Concept, mention 85–105. Character positions are zero-based with an exclusive end; both spans reproduce the exact phrases.
+Поняття C-CHAIN: основна мітка chain rule, тип Concept, діапазон згадки 51–61. Поняття C-COMPOSE: основна мітка function composition, тип Concept, діапазон 85–105. Зміщення рахуються від нуля, кінцева позиція виключена; обидва діапазони точно відтворюють відповідні словосполучення.
 
-Proposal: C-CHAIN --requires--> C-COMPOSE, dependent → prerequisite; qualification In this calculus teaching route; support F-CALC-1.
+Запропоновано C-CHAIN --requires--> C-COMPOSE у напрямі залежне → передумова, з кваліфікацією In this calculus teaching route та підкріпленням F-CALC-1.
 
-Structural check: distinct Concept endpoints, exact spans, the allowed requires type, and complete provenance conform to the schema. Separate AI-assisted semantic judgment: the text explicitly supports that direction within the specified route. The proposed decision is accept; no universal pedagogical necessity is established. The student confirmed this rationale in student-confirmation.json.
+Структурна перевірка: дві різні кінцеві точки Concept, точні діапазони згадок, дозволений тип requires і повне походження відповідають схемі. Окреме семантичне судження: синтетичний текст прямо підтримує саме цей напрям у зазначеному навчальному маршруті. Рішення — accept; універсальна педагогічна необхідність цим не встановлюється. Обґрунтування, підготовлене за допомогою ШІ, особисто підтверджено студентом у student-confirmation.json.
 
-The record is preserved in transfer-review.json. The teaching collection is unchanged; no new model cohort or second comparison was introduced.
+Запис збережено у transfer-review.json. Навчальну колекцію не змінено, нової модельної когорти або другого порівняння не створено.
 
-![Transfer of one connection](screenshots/06-transfer-review.png)
+![Перенесення одного зв’язку](screenshots/06-transfer-review.png)
 
-### Final Verification
+### Остаточна перевірка
 
-The domain checks for the graph, evidence, and generations passed. The UTF-8 public test run is preserved in public-tests.log: 88 passed and 17 failed subtests. Sixteen failures concern Windows symlink privileges (WinError 1314); one concerns synthetic incoherent-time behavior with a zero-duration stub runner on Windows. Course tests and generation behavior were not altered to conceal these failures. A compatible run excluding the four affected methods produced **84 passed, 4 deselected, 78 subtests passed**, recorded in public-tests-compatible.log.
+Перевірки прийнятого графа, обмежених запитів, підготовки свідчень, чотирьох генерацій і відтворюваності рішення успішно пройдено. Структура звіту відповідає наданій фікстурі; усі сім знімків виконання наявні.
 
-English report headings and identity labels are supported by the report checker alongside the original Ukrainian format. Evidence, screenshot, branch, and commit checks remain applicable.
+Повний запуск публічних тестів у UTF-8 збережено в public-tests.log: 88 успішних тестів і 17 невдалих підвипадків. Шістнадцять збоїв пов’язані з відсутнім Windows-привілеєм створення символічних посилань, WinError 1314. Один стосується синтетичного incoherent-time за нульової тривалості швидкого підставного runner на Windows. Повний журнал збережено; ці збої не приховано. Окремий сумісний запуск без чотирьох відповідних тестових методів дав 84 passed, 4 deselected, 78 subtests passed; журнал — public-tests-compatible.log. Ці обмеження тестового середовища відокремлено від успішних предметних перевірок фактичних артефактів.
 
-validate-report requires actual screenshots 01–06. After saving them and completing evaluation, the student runs lab06_review.py finalize, inspects the report, creates a local commit, and runs lab06 verify with the exact 40-character HEAD. The result is written to verification-report.json, followed by screenshot 07. Successful binding to that future commit is not currently claimed.
+Початкова перевірка прив’язки до коміту завершилася outcome=passed, completion_state=complete і domain_completion_claimed=true. Після редакційної зміни звіту чинність остаточного пакета визначається новим verification-report.json: його повний final_commit має збігатися з поточним HEAD. Перевірка охоплює особисту гілку, структуру звіту, належність свідчень і accepted.json до коміту та повторне виконання детермінованих предметних перевірок. Вона не замінює людського судження про зміст джерел.
 
-After the final commit, only verification-report.json, the final screenshot, and submission/REPORT.md may be added; committed evidence must not be edited. prepare-report creates a self-contained Teams copy with the actual screenshots.
+Попередню редакцію та результати її перевірки збережено в локальному архіві. Остаточний знімок 07 фіксує результат перевірки відповідної редакції. Після успішної перевірки байти закомічених свідчень не редагуються; окремими післякомітними результатами є verification-report.json, знімок 07 та згенерований submission/REPORT.md.
 
-![Final verification](screenshots/07-final-verification.png)
+prepare-report формує самодостатній файл для Microsoft Teams із вбудованими зображеннями семи контрольних точок, не змінюючи джерельний звіт.
 
-### Stopping Boundary
+![Остаточна перевірка](screenshots/07-final-verification.png)
 
-Not applicable to the domain workflow after personal review and the first six screenshots. The student completes commit-bound verification and the seventh screenshot as part of the submission procedure.
+### Межа зупинки
 
-## Conclusions
+Не застосовується до предметного шляху: підготовку графа, запити, джерельні свідчення, чотири генерації, особисте оцінювання, інженерне рішення та перенесення завершено. Остаточна прив’язка конкретної редакції звіту підтверджується відповідним verification-report.json і знімком 07.
 
-A graph with three concepts and two connections was built and verified. Bounded queries, paired evidence preparation, and four live generations were completed. Human judgments and measured review times were recorded; the decision **adopt with graph expansion** applies only to these two exposed development cases. Transferring one synthetic connection does not modify the collection. Deployment approval and held-out generalization are not established.
+## Висновки
+
+Побудовано та перевірено граф із трьох понять і двох спрямованих передумов. Виконано обмежені запити та окрему інспекцію відсутнього прямого ребра, підготовлено парні контексти й збережено чотири реальні відповіді моделі. Встановлено, що додаткове виявлення не гарантує допуску за бюджетом, а структурно правильне пояснення може бути неповним.
+
+Особисті судження та фактичний час перегляду записано. Базова конфігурація отримала частку 0.5, конфігурація з розширенням — 1.0; за повних порівняльних свідчень і заморожених умов записано **adopt with graph expansion**. Мету предметної частини роботи досягнуто; пропущених виходів або неоцінених позицій немає. Перенесення одного синтетичного зв’язку не змінює навчальну колекцію.
+
+Рішення стосується лише двох відкритих випадків для розроблення. Воно не є дозволом на розгортання, запис у приватний vault або твердженням про узагальнення на held-out даних. Повнота остаточного подання включає чинну прив’язку цієї редакції звіту до коміту та відповідний фінальний знімок.

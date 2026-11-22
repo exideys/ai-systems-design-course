@@ -90,7 +90,14 @@ def main():
             show(result['missing_evidence'])
     elif number == '6':
         text = (REPORT / 'REPORT.md').read_text(encoding='utf-8')
-        print(text.split('### Transfer of One Connection\n', 1)[1].split('\n### Final Verification', 1)[0])
+        for title, following in [('Transfer of One Connection', 'Final Verification'),
+                                 ('Перенесення одного зв’язку', 'Остаточна перевірка')]:
+            marker = '### ' + title + '\n'
+            if marker in text:
+                print(text.split(marker, 1)[1].split('\n### ' + following, 1)[0])
+                break
+        else:
+            raise SystemExit('The report transfer section is missing.')
     else:
         result = read('verification-report.json')
         show({key: result[key] for key in result if key != 'checks'})

@@ -109,6 +109,8 @@ def replace_section(text, title, content):
 def finalize():
     if (REPORT / 'verification-report.json').exists():
         raise SystemExit('Final verification already exists. The source report must not be changed.')
+    if '## Ідентифікація\n' in (REPORT / 'REPORT.md').read_text(encoding='utf-8'):
+        raise SystemExit('The Ukrainian report is already finalized. Use validate-report, create your commit, and run verify; do not run finalize again.')
     result = read('comparison.json')
     if not (REPORT / 'student-confirmation.json').exists():
         raise SystemExit('Run review and confirm the graph review first.')
