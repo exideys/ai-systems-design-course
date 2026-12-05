@@ -7,7 +7,6 @@ from pathlib import Path
 from . import report_contract
 
 HEADINGS = ('Ідентифікація', 'Мета роботи', 'Хід виконання', 'Висновки')
-ENGLISH_HEADINGS = ('Identification', 'Objective', 'Procedure and Results', 'Conclusions')
 SCREENSHOTS = ('01-reviewed-graph.png', '02-bounded-paths.png', '03-evidence-preparation.png',
                '04-observed-outcomes.png', '05-comparison-decision.png',
                '06-transfer-review.png', '07-final-verification.png')
@@ -23,7 +22,7 @@ INTERNAL = r'(?<![\w-])(?:Authoring\s+Stage\b|Stage\s+(?:A|B|C1|C2|C3|C4|D|E)\b)
 
 def _report_scope(report_dir: Path, text: str) -> tuple[str, tuple[str, ...]]:
     # Keep identity/completion syntax aligned with report_contract flexible bullets/spacing.
-    partial = re.search(r'^\s*[-*]?\s*(?:Статус завершення|Completion status):\s*`?honest-partial`?\s*$', text, re.M)
+    partial = re.search(r'^\s*[-*]?\s*Статус завершення:\s*`?honest-partial`?\s*$', text, re.M)
     if not partial:
         return 'complete', SCREENSHOTS
     groups = (('graph-preparation',), ('graph-query',), ('evidence-preparation',),
@@ -42,15 +41,12 @@ def validate_report(*, report_dir: Path) -> dict:
     """Check the source report, not human support or goal attainment."""
     path = report_dir / 'REPORT.md'
     text = path.read_text(encoding='utf-8') if path.is_file() else ''
-    english = re.search(r'^## Identification\s*$', text, re.M) is not None
     state, screenshots = _report_scope(report_dir, text)
     result = report_contract.validate_report_contract(
-        report_dir=report_dir, lab_id='lab06', lab_label='Laboratory 06',
-        headings=ENGLISH_HEADINGS if english else HEADINGS,
+        report_dir=report_dir, lab_id='lab06', lab_label='Laboratory 06', headings=HEADINGS,
         screenshots=screenshots, required_evidence=REQUIRED_EVIDENCE if state == 'complete' else (),
         internal_stage_pattern=INTERNAL, evidence_present_message='required reporting evidence is present',
-        personal_branch_pattern=r'lab06/[A-Za-z0-9._-]+', personal_branch_example='lab06/<student-id>',
-        identity_labels=('Personal branch', 'Completion status') if english else ('Особиста гілка', 'Статус завершення'))
+        personal_branch_pattern=r'lab06/[A-Za-z0-9._-]+', personal_branch_example='lab06/<student-id>')
     path = report_dir / 'REPORT.md'
     text = path.read_text(encoding='utf-8') if path.is_file() else ''
     prompts = re.search(r'\[(?:Дія:|Сформулювати|Стисло|Указати)[^\n]*\]', text)
@@ -58,7 +54,7 @@ def validate_report(*, report_dir: Path) -> dict:
     result['checks'].append({'check_id':'report-prompts', 'status':'passed' if passed else 'failed',
                              'message':'replace all fixture prompts and introductory instructions'})
     if state == 'honest-partial':
-        stop = re.search(r'^### (?:Межа зупинки|Stopping Boundary)\s*\n(.+?)(?=^## |\Z)', text, re.M | re.S)
+        stop = re.search(r'^### Межа зупинки\s*\n(.+?)(?=^## |\Z)', text, re.M | re.S)
         recorded = stop is not None and bool(stop[1].strip())
         result['checks'].append({'check_id':'partial-stop', 'status':'passed' if recorded else 'failed',
                                  'message':'a partial report must record the stopping boundary and missing result'})
@@ -108,7 +104,7 @@ def _committed_inputs(report_dir: Path, collection: Path, final_commit: str) -> 
     root = Path(subprocess.check_output(['git', '-C', str(report_dir), 'rev-parse', '--show-toplevel'], text=True).strip())
     branch = subprocess.check_output(['git', '-C', str(root), 'branch', '--show-current'], text=True).strip()
     recorded_branch = re.search(
-        r'^\s*[-*]?\s*(?:Особиста гілка|Personal branch):\s*`?([^`\s]+)`?\s*$',
+        r'^\s*[-*]?\s*Особиста гілка:\s*`?([^`\s]+)`?\s*$',
         (report_dir / 'REPORT.md').read_text(encoding='utf-8'),
         re.M,
     )
