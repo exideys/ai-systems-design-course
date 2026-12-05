@@ -1,0 +1,9 @@
+.............ssssssssssss............................................... [ 33%]
+.......sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 66%]
+s....................ssssssssss..................... [ 91%]
+...................                                    [100%]
+=========================== short test summary info ===========================
+SKIPPED [12] tests\public\test_lab07_first_read.py:109: Host does not permit test symlinks
+SKIPPED [66] tests\public\test_lab07_adaptive.py:135: Host does not permit test symlinks
+SKIPPED [10] tests\public\test_lab07_boundaries.py:117: Host does not permit test symlinks
+127 passed, 88 skipped, 38 subtests passed in 9.30s

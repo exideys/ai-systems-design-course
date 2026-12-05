@@ -1,0 +1,46 @@
+{
+  "evidence_kind": "inspection of actual new Lab08 requests; no synthetic model choice",
+  "adjacent_requests": [
+    "adaptive/decision-1/request.json",
+    "adaptive/decision-2/request.json"
+  ],
+  "first_progress": {
+    "completed read query": "why a query embedding is needed for embedding-based retrieval",
+    "read status": "candidates returned"
+  },
+  "second_progress": {
+    "generation return": {
+      "outcome_type": "generated prerequisite explanation",
+      "claims": [
+        {
+          "text": "In this teaching route, understanding embedding-based retrieval requires understanding a query embedding.",
+          "fragment_ids": [
+            "AP-1"
+          ]
+        },
+        {
+          "text": "A query embedding represents the question as a vector for comparison with stored vectors representing retrieval units, which explains how the question can be matched to candidate retrieval units.",
+          "fragment_ids": [
+            "AP-2"
+          ]
+        }
+      ]
+    }
+  },
+  "same_supplied_source_evidence": true,
+  "repeated_source_fragment_ids": [
+    "AP-1",
+    "AP-2"
+  ],
+  "generation_return_present_in_first_request": false,
+  "generation_return_present_in_second_request": true,
+  "second_generation_return_matches_actual_outcome": true,
+  "removable_repeated_operation_result_observed": false,
+  "decision": "do not compare configurations",
+  "reason": "AP-1/AP-2 repeat as admitted source evidence. Decision 1 reports a completed read; decision 2 receives the new explanation for the first time. Replacing it with a completion flag would remove the actual outcome, not a redundant copy.",
+  "candidate_code_changed": false,
+  "candidate_comparison_executed": false,
+  "held_out_case_used": false,
+  "resource_reduction": "not tested; no supported candidate change",
+  "predeclared_comparison_time_limits": "not applicable: comparison gate was not met; no retrospective acceptance thresholds"
+}

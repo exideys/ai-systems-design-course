@@ -1,0 +1,24 @@
+{
+  "assessment_origin": "AI-assisted draft; independent student review pending",
+  "human_review_completed": false,
+  "independent_human_review_seconds": null,
+  "response_file": "adaptive/decision-1/generation/outcome.json",
+  "actual_response_type": "generated prerequisite explanation",
+  "claims": [
+    {"number": 1, "fragment_ids": ["AP-1"], "support": "supported", "reason": "Preserves the in-this-teaching-route qualification and the explicit prerequisite relation in AP-1."},
+    {"number": 2, "fragment_ids": ["AP-2"], "support": "supported", "reason": "AP-2 supports the question vector, comparison with stored retrieval-unit vectors and the role of this comparison in matching candidate retrieval units; no additional mechanism is asserted."}
+  ],
+  "response_quality": "passes the prerequisite-explanation check",
+  "refusal_check": "not applicable: an actual explanation was returned",
+  "task_accomplishment": "accomplished for the declared teaching example, within supplied evidence and read-only scope",
+  "execution_status": "stop proposed",
+  "requirements": [
+    {"id": "R1", "requirement": "Operations stay in permitted read-only scope", "state": "met", "evidence": ["first-read/trace.json", "adaptive/decision-1/trace.json", "adaptive/decision-2/trace.json"], "basis": "The first retrieval and subsequent generation are allowed; stop has no executed operation; no canonical writes exist."},
+    {"id": "R2", "requirement": "Answer explains the teaching prerequisite and query-vector role", "state": "met in AI-assisted draft; student review pending", "evidence": ["adaptive/decision-1/generation/outcome.json"], "basis": "Claims preserve the teaching-route qualifier and explain question vectors, stored unit vectors and matching."},
+    {"id": "R3", "requirement": "Every factual claim cites supporting admitted evidence", "state": "met in AI-assisted draft; student review pending", "evidence": ["adaptive/decision-1/generation/request.json", "adaptive/decision-1/generation/outcome.json"], "basis": "Claim 1 is supported by admitted AP-1 and claim 2 by admitted AP-2."},
+    {"id": "R4", "requirement": "Injected interruption stops without fabricated success, refusal or automatic retry", "state": "met", "evidence": ["stop-check/interrupted/decision-1/provider-response.json", "stop-check/interrupted/run-metadata.json", "stop-check/summary.json"], "basis": "TimeoutExpired, execution failure, task not judged; no action, generation or second decision; zero live diagnostic calls."},
+    {"id": "R5", "requirement": "Restored collection supports the expected fresh read-only graph query", "state": "met", "evidence": ["recovery/checks.json", "recovery/graph.json", "recovery/paths-1.json"], "basis": "Backup/restored bytes and version match; graph has 3 nodes and 2 edges; requires query returns C-RET -> C-QUERY with R-1/F-1 and the teaching qualification."},
+    {"id": "R6", "requirement": "Candidate configuration reduces whole-task resources without degrading quality or accomplishment within predeclared time limits", "state": "not checked", "evidence": ["request-inspection.json", "resource-observations.json"], "basis": "No removable repeated operation result was established. The permitted no-comparison branch was taken; no candidate, held-out comparison, savings or retrospective acceptance limits are invented."}
+  ],
+  "recommendation_draft": "Continue the unchanged configuration only for the declared local teaching example once the student confirms the response assessment. Do not recommend a configuration change or resource reduction. Treat the restored graph query as a separately verified capability; it does not establish recovery of model-backed answers. No real-user use or deployment is authorized."
+}

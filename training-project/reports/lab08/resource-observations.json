@@ -1,0 +1,64 @@
+{
+  "scope": "the full new Lab08 baseline attempt: first read INCLUDED, unlike the Lab07 continuation comparison",
+  "provider_invocations": 4,
+  "initial_action_decisions": 1,
+  "additional_action_decisions": 2,
+  "generation_calls": 1,
+  "local_retrievals": 1,
+  "baseline_attempt_wall_seconds": 22.020146999999998,
+  "adaptive_continuation_seconds": 16.03200000000652,
+  "provider_process_seconds_sum": 20.76600000000326,
+  "reported_total_tokens": 47140,
+  "usage_coverage": "4/4",
+  "calls": [
+    {
+      "capture": "first-read/provider-response.json",
+      "provider_process_seconds": 4.75,
+      "usage": {
+        "input_tokens": 11401,
+        "output_tokens": 295,
+        "thinking_tokens": 256,
+        "cache_read_tokens": 0,
+        "total_tokens": 11696
+      }
+    },
+    {
+      "capture": "adaptive/decision-1/provider-response.json",
+      "provider_process_seconds": 5.188000000023749,
+      "usage": {
+        "input_tokens": 11513,
+        "output_tokens": 251,
+        "thinking_tokens": 234,
+        "cache_read_tokens": 0,
+        "total_tokens": 11764
+      }
+    },
+    {
+      "capture": "adaptive/decision-1/generation/provider-response.json",
+      "provider_process_seconds": 6.10899999999674,
+      "usage": {
+        "input_tokens": 11422,
+        "output_tokens": 545,
+        "thinking_tokens": 455,
+        "cache_read_tokens": 0,
+        "total_tokens": 11967
+      }
+    },
+    {
+      "capture": "adaptive/decision-2/provider-response.json",
+      "provider_process_seconds": 4.7189999999827705,
+      "usage": {
+        "input_tokens": 11574,
+        "output_tokens": 139,
+        "thinking_tokens": 128,
+        "cache_read_tokens": 0,
+        "total_tokens": 11713
+      }
+    }
+  ],
+  "independent_human_review_seconds": null,
+  "monetary_cost": null,
+  "remaining_free_quota": null,
+  "served_model_and_account": "not independently attested by the response envelopes",
+  "configuration_savings": "not evaluated; no candidate comparison"
+}

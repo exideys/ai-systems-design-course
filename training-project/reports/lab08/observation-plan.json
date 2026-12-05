@@ -1,0 +1,17 @@
+{
+  "recorded_date": "2026-12-05",
+  "declared_use": "Local prerequisite explanation for the supplied teaching example, using admitted source passages; read-only, no real users, no deployment.",
+  "question": "Explain why a query embedding is needed for embedding-based retrieval in this teaching route.",
+  "requested_model": "gemini-4-hydrogen-low",
+  "source": "cases/lab07/accessible-passages.json",
+  "source_collection": "S-AGENT/v1",
+  "allowed_operations": ["retrieval operation", "model-backed prerequisite-explanation operation", "stop"],
+  "canonical_writes_permitted": false,
+  "provider_settings": {"useG1Credits": false, "attempts_per_call": 1, "automatic_retries": 0, "schema_repair_calls": 0, "process_timeout_seconds": 330},
+  "baseline_revision": "10549968d2027985bf80b21fb5943acaeb9e568d",
+  "comparison_gate": "Inspect adjacent actual action-selection requests and their operation returns. Start a candidate comparison only if a removable repeated operation result is evidenced and equivalent information remains available.",
+  "evaluator_only_basis": ["AP-1 supports the prerequisite relation with the teaching-route qualifier.", "AP-2 supports the question vector, comparison with stored retrieval-unit vectors and matching candidate retrieval units.", "Every actual factual claim must cite admitted evidence that supports its content. Assess response quality and task accomplishment separately."],
+  "assessment_origin": "AI-assisted draft for the student to review; no independent human assessment yet",
+  "independent_human_review_seconds": null,
+  "attempt_timing_boundary": "Measured separately around the first-read and, if eligible, adaptive CLI commands, including case/source preflight, request preparation, local retrieval, admission, provider waiting, extraction, validation and CLI startup; excluding AGY catalogue lookup, report writing, screenshots, recovery and human assessment. No configuration savings are inferred from this baseline observation."
+}

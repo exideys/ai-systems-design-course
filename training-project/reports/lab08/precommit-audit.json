@@ -1,0 +1,11 @@
+{
+  "baseline_revision": "10549968d2027985bf80b21fb5943acaeb9e568d",
+  "read_only_operations": true,
+  "first_read_allowed": true,
+  "initial_evidence_only_ap1": true,
+  "request_inspection_consistent": true,
+  "recovery_consistent": true,
+  "controlled_stop_consistent": true,
+  "original_source_and_baseline_code_unmodified": true,
+  "scope": "pre-commit factual audit; not student judgments or final Git-bound report verification"
+}

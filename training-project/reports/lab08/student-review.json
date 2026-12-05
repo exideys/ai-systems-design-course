@@ -1,0 +1,15 @@
+{
+  "confirmed_at": "2026-12-05T21:18:52+02:00",
+  "os_account": "lstar",
+  "assessment_origin": "student reviewed AI-assisted draft",
+  "reviewed_actual_response_and_claim_support": true,
+  "reviewed_no_comparison_decision": true,
+  "reviewed_declared_use_requirements_and_recommendation": true,
+  "reviewed_file_sha256": {
+    "adaptive/decision-1/generation/outcome.json": "9dc30ea429e97aa1b2e1172bb69c9afd0029ba2d07df25211b37e712dcdedfc9",
+    "judgments-ai-draft.json": "27ca575ab7047a3d01a88e1771bcef974288a36c1e000db5efb29b42932e18cd",
+    "request-inspection.json": "2a741fa80513dd3496a72bdfabd3f50faedd06dd2e79981e605836432bc0ae11",
+    "resource-observations.json": "962ba9e6bd6588cb062dde0f424d620984bb2a72d7074cd042590b9b63a2c0b0"
+  },
+  "independent_human_review_seconds": null
+}

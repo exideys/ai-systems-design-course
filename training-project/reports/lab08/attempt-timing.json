@@ -1,0 +1,10 @@
+{
+    "started_at":  "2026-12-05T20:33:02.4244759+02:00",
+    "completed_at":  "2026-12-05T20:33:24.4443761+02:00",
+    "baseline_attempt_wall_seconds":  22.020146999999998,
+    "first_action_exit_code":  0,
+    "adaptive_started":  true,
+    "adaptive_exit_code":  0,
+    "live_attempts_per_call":  1,
+    "timing_boundary":  "Case/source preflight through first-read and eligible adaptive CLI completion; includes CLI startup, validation and inter-command inspection; excludes AGY catalogue lookup, reporting, screenshots, recovery and human assessment."
+}

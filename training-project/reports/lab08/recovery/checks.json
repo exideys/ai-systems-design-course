@@ -1,0 +1,13 @@
+{
+  "backup_sha256": "29f066df0d4c68eb9ede9762c215b490f8d2852f48ee89da468fe2e303fa3dfe",
+  "restored_sha256": "29f066df0d4c68eb9ede9762c215b490f8d2852f48ee89da468fe2e303fa3dfe",
+  "byte_identical": true,
+  "collection_version": "lab06-teaching-v1",
+  "graph_verification": {
+    "nodes": 3,
+    "edges": 2
+  },
+  "new_query_file": "recovery/paths-1.json",
+  "new_query_expected_path": true,
+  "conclusion": "restored graph query capability checked; model-backed answer recovery is not established"
+}
