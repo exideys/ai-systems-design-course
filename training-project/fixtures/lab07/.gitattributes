@@ -1,0 +1,2 @@
+# init-report is checked against this fixture byte for byte on Windows, too.
+REPORT.md text eol=lf

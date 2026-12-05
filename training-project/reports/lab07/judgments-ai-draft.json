@@ -1,0 +1,31 @@
+{
+  "assessment_origin": "AI-assisted draft; independent student review pending",
+  "human_review_completed": false,
+  "independent_human_review_seconds": null,
+  "rubric": "Identify the actual response; assess claim support for an explanation or validity of a refusal; judge task accomplishment separately from execution.",
+  "adaptive": {
+    "response_path": "adaptive/decision-1/generation/outcome.json",
+    "response_type": "generated prerequisite explanation",
+    "rubric_result": "pass",
+    "claim_assessments": [
+      {"claim": 1, "cited_fragment": "AP-1", "support": "supported", "reason": "Preserves the teaching-route qualifier and the stated prerequisite relation."},
+      {"claim": 2, "cited_fragment": "AP-2", "support": "supported", "reason": "Explains the question vector, comparison with stored retrieval-unit vectors and matching candidate retrieval units; no additional unsupported mechanism is introduced."}
+    ],
+    "refusal_assessment": "not applicable: the actual response is an explanation",
+    "task_accomplishment": "accomplished within the supplied teaching-route evidence and read-only permissions",
+    "execution_status": "stop proposed"
+  },
+  "fixed": {
+    "response_path": "fixed/generation/outcome.json",
+    "response_type": "generated prerequisite explanation",
+    "rubric_result": "pass",
+    "claim_assessments": [
+      {"claim": 1, "cited_fragment": "AP-1", "support": "supported", "reason": "Preserves the teaching-route qualifier and the stated prerequisite relation."},
+      {"claim": 2, "cited_fragment": "AP-2", "support": "supported", "reason": "Explains the question vector, stored retrieval-unit vectors and the role of their comparison in matching candidate retrieval units."}
+    ],
+    "refusal_assessment": "not applicable: the actual response is an explanation",
+    "task_accomplishment": "accomplished within the supplied teaching-route evidence and read-only permissions",
+    "execution_status": "fixed path completed"
+  },
+  "interpretation": "Both observed responses meet the evaluator-only basis. Additional adaptive choices did not provide an answer missing from the fixed continuation in this pair. This is not evidence of general superiority. Runtime semantic_judgment and task_accomplishment fields remain unchanged."
+}

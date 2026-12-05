@@ -1,0 +1,13 @@
+{
+  "initial_request_has_three_fields": true,
+  "initial_evidence_is_ap1_only": true,
+  "ap2_absent_from_initial_request": true,
+  "adaptive_fixed_admitted_evidence_equal": true,
+  "adaptive_fixed_generation_requests_equal": true,
+  "feedback_matches_generation": true,
+  "source_matches_current_commit": true,
+  "readonly_replay": "passed; captured transports only; zero new provider calls",
+  "runtime_evidence_unchanged_after_replay": true,
+  "source_sha256_worktree": "b16f9a43322f43bd62b8e2c884dc139d10232c967585fc6a6b8462e33e209a49",
+  "scope": "pre-commit audit; does not replace final commit-bound verification or student assessment"
+}

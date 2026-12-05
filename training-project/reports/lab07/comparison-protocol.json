@@ -1,0 +1,24 @@
+{
+  "recorded_before": "first live action and fixed continuation",
+  "recorded_date": "2026-12-05",
+  "question": "Explain why a query embedding is needed for embedding-based retrieval in this teaching route.",
+  "shared_first_read": "reports/lab07/first-read",
+  "source": "cases/lab07/accessible-passages.json",
+  "requested_model": "gemini-4-hydrogen-low",
+  "source_text_budget_characters": 600,
+  "admission_policy": "RUS-05-v1: resolve provenance before fitting complete fragments in candidate order",
+  "permissions": "read-only synthetic S-AGENT/v1; no canonical writes",
+  "provider_settings": {"useG1Credits": false, "attempts_per_call": 1, "repair_calls": 0, "print_timeout": "5m", "process_timeout_seconds": 330},
+  "generation_settings": "provider defaults; same purpose-specific request builder and citation/refusal contract",
+  "changed_factors": ["adaptive versus predetermined continuation control", "any candidates changed by adaptive retrieval", "independently observed process durations", "unknown provider conditions"],
+  "continuation_timing": "after validating the saved first read through result handling, before final run metadata; includes admission, provider waiting and extraction; excludes shared first read, human assessment and reporting",
+  "evaluator_only_basis": [
+    "AP-1 preserves the in-this-teaching-route qualifier and the dependency of embedding-based retrieval on understanding a query embedding.",
+    "AP-2 explains the question vector, comparison with stored vectors for retrieval units, and how this enables matching candidate retrieval units.",
+    "Every factual claim needs a supporting citation to admitted evidence; additional claims must remain supported and in scope."
+  ],
+  "judgment_procedure": ["identify the actual permitted response or record absence", "assess explanation claims and citation support", "assess any refusal against the actual evidence deficit", "judge initial task accomplishment separately from execution status"],
+  "independent_human_review_seconds": null,
+  "assessment_origin": "AI-assisted draft for the student to review; not an independent human evaluation",
+  "provider_identity_limit": "requested model and preserved envelope do not independently attest the served model or provider account"
+}
